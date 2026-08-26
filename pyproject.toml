@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "github-issue-agent"
+version = "0.2.0"
+description = "AI agent that analyzes GitHub issues and generates fixes"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.32",
+    "pydantic>=2.10",
+    "python-dotenv>=1.0",
+    "PyGithub>=2.0",
+    "openai>=1.0",
+]
+
+[project.scripts]
+github-issue-agent = "github_issue_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["github_issue_agent*"]
